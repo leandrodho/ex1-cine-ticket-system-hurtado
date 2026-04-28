@@ -1,0 +1,85 @@
+name: Class Diagram
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - backend/CineTicket.Domain/**
+      - .github/workflows/class_diagram.yml
+
+permissions:
+  contents: read
+
+jobs:
+  generate-class-diagram:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Generate Mermaid Source
+        run: |
+          mkdir -p docs/diagrams
+          cat > docs/diagrams/class-diagram.mmd <<'EOF'
+          classDiagram
+            class Movie {
+              +Guid Id
+              +string Title
+              +string Description
+              +TimeSpan Duration
+              +DateTime ReleaseDate
+            }
+
+            class Showtime {
+              +Guid Id
+              +Guid MovieId
+              +DateTime StartTime
+              +DateTime EndTime
+            }
+
+            class Seat {
+              +Guid Id
+              +string Row
+              +int Number
+              +Guid ShowtimeId
+              +bool IsAvailable
+            }
+
+            class User {
+              +Guid Id
+              +string FirstName
+              +string LastName
+              +string Email
+            }
+
+            class Ticket {
+              +Guid Id
+              +Guid UserId
+              +Guid ShowtimeId
+              +Guid SeatId
+              +decimal Price
+              +DateTime PurchasedAt
+            }
+
+            Movie "1" --> "*" Showtime : has
+            Showtime "1" --> "*" Seat : has
+            Showtime "1" --> "*" Ticket : has
+            User "1" --> "*" Ticket : buys
+            Seat "1" --> "*" Ticket : assigned
+          EOF
+
+      - name: Render Mermaid Diagram
+        run: npx -y @mermaid-js/mermaid-cli -i docs/diagrams/class-diagram.mmd -o docs/diagrams/class-diagram.svg
+
+      - name: Upload Diagram Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: class-diagram
+          path: docs/diagrams/class-diagram.svg
+

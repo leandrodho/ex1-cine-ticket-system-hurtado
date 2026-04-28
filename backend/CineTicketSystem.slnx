@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="CineTicket.API/CineTicket.API.csproj" />
+  <Project Path="CineTicket.Application/CineTicket.Application.csproj" />
+  <Project Path="CineTicket.Domain/CineTicket.Domain.csproj" />
+  <Project Path="CineTicket.Infrastructure/CineTicket.Infrastructure.csproj" />
+  <Project Path="CineTicket.Tests/CineTicket.Tests.csproj" />
+</Solution>
