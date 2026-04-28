@@ -1,3 +1,7 @@
+## 🔗 Enlace Final
+
+- **URL de la Aplicación:** [https://leandrodho.github.io/ex1-cine-ticket-system-hurtado/](https://leandrodho.github.io/ex1-cine-ticket-system-hurtado/)
+
 # CineTicket System
 
 Sistema de venta de boletos de cine construido con arquitectura en capas y enfoque en buenas practicas de diseno de software.
